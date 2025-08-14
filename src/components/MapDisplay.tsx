@@ -1,36 +1,47 @@
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import type { IpData } from "../types";
-import L from "leaflet"; 
-import "leaflet/dist/leaflet.css";
 
-const defaultIcon = L.icon({
-  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
+import React from "react";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import type { IpData } from "../types";
+
+const DefaultIcon = L.Icon.Default as any;
+delete DefaultIcon.prototype._getIconUrl;
+DefaultIcon.mergeOptions({
+  iconRetinaUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
+  iconUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
+  shadowUrl:
+    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
 });
 
 interface MapDisplayProps {
-  ipInfo: IpData;
+  ipData: IpData;
 }
 
-export default function MapDisplay({ ipInfo }: MapDisplayProps) {
-  const { lat, lng } = ipInfo.location;
-
+const MapDisplay: React.FC<MapDisplayProps> = ({ ipData }) => {
   return (
-     <div style={{ height: "400px", width: "100%" }}>
-      <MapContainer center={[lat, lng]} zoom={13} style={{ height: "100%", width: "100%" }}>
+    <div style={{ height: "400px", width: "100%", marginTop: "20px" }}>
+      <MapContainer
+        center={[ipData.location.lat, ipData.location.lng]}
+        zoom={13}
+        style={{ height: "100%", width: "100%" }}
+      >
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution="&copy; OpenStreetMap contributors"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
-        <Marker position={[lat, lng]} icon={defaultIcon}>
+        <Marker position={[ipData.location.lat, ipData.location.lng]}>
           <Popup>
-            {ipInfo.ip} - {ipInfo.location.city}, {ipInfo.location.region}
+            IP: {ipData.ip}
+            <br />
+            {ipData.location.city}, {ipData.location.region}, {ipData.location.country}
           </Popup>
         </Marker>
       </MapContainer>
     </div>
   );
-}
+};
+
+export default MapDisplay;

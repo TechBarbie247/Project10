@@ -7,6 +7,26 @@ export default function App() {
   const [ipData, setIpData] = useState<IpData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [mapUrl, setMapUrl] = useState(""); 
+
+  // ✅ Fetch map image from SerpAPI
+  const fetchMapFromSerpApi = async (lat: number, lng: number) => {
+    try {
+      const res = await fetch(
+        `https://serpapi.com/search.json?engine=google_maps&q=${lat},${lng}&api_key=b1e1599d3303b47491e25a42194d6c23d981d1bf91232a1a039f1ee23daa9a8f`
+      );
+      const data = await res.json();
+
+      if (data.maps_results && data.maps_results[0]?.thumbnail) {
+        setMapUrl(data.maps_results[0].thumbnail);
+      } else {
+        setMapUrl(""); 
+      }
+    } catch (err) {
+      console.error(err);
+      setMapUrl("");
+    }
+  };
 
   return (
     <Router>
@@ -26,6 +46,7 @@ export default function App() {
                 setIpData={setIpData}
                 setError={setError}
                 setLoading={setLoading}
+                onIpFetch={fetchMapFromSerpApi} // ✅ pass the function directly
               />
 
               {loading && <p>Loading...</p>}
@@ -40,12 +61,16 @@ export default function App() {
                   <p><strong>ISP:</strong> {ipData.isp}</p>
                   <p><strong>Timezone:</strong> {ipData.location.timezone}</p>
 
-                  {/* Static map image */}
-                  <img
-            src={`https://maps.googleapis.com/maps/api/staticmap?center=${ipData.location.lat},${ipData.location.lng}&zoom=12&size=600x300&markers=color:red%7C${ipData.location.lat},${ipData.location.lng}&key=YOUR_REAL_KEY`}
-            alt="Map"
-          />
-        </div>
+                  {mapUrl ? (
+                    <img
+                      src={mapUrl}
+                      alt="Map"
+                      style={{ width: "100%", maxWidth: "600px", height: "auto" }}
+                    />
+                  ) : (
+                    <p>Map not available</p>
+                  )}
+                </div>
               )}
             </div>
           }

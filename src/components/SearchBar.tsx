@@ -3,15 +3,20 @@ import { fetchIpData } from "../utils/fetchIp";
 import type { IpData } from "../types";
 
 interface Props {
-  setIpData: (data: IpData) => void;
-  setError: (msg: string) => void;
-  setLoading: (val: boolean) => void;
+  setIpData: React.Dispatch<React.SetStateAction<IpData | null>>;
+  setError: React.Dispatch<React.SetStateAction<string>>;
+  setLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  onIpFetch: (lat: number, lng: number) => Promise<void>;
 }
 
-export default function SearchBar({ setIpData, setError, setLoading }: Props) {
-  const [input, setInput] = useState("");
+export default function SearchBar({
+  setIpData,
+  setError,
+  setLoading,
+  onIpFetch
+}: Props) {
+  const [input, setInput] = useState(""); // ✅ Added state for the input field
 
-  // Auto-fetch user's IP on page load
   useEffect(() => {
     handleFetch();
   }, []);
@@ -22,6 +27,9 @@ export default function SearchBar({ setIpData, setError, setLoading }: Props) {
     try {
       const data = await fetchIpData(ip);
       setIpData(data);
+
+      // ✅ Call onIpFetch to update the map
+      await onIpFetch(data.location.lat, data.location.lng);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unknown error");
     } finally {
@@ -31,7 +39,7 @@ export default function SearchBar({ setIpData, setError, setLoading }: Props) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input) return;
+    if (!input.trim()) return;
     handleFetch(input);
     setInput("");
   };
