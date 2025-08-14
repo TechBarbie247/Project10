@@ -1,70 +1,89 @@
-# React + TypeScript + Vite
+# IP Address Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
+This is a React + TypeScript project that allows users to track IP addresses and view their approximate locations on a map.  
 
-Currently, two official plugins are available:
+The project uses:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React** for building the UI
+- **TypeScript** for type safety
+- **React Router** for navigation
+- **SerpAPI** for fetching static map images
+- **Custom Hooks & Components** for fetching and displaying IP data
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
+- Search for an IP address
+- Display IP information:
+  - IP address
+  - Location (City, Region, Country)
+  - ISP
+  - Timezone
+- View location on a map
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/ip-address-tracker.git
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+# Navigate into the project folder
+cd ip-address-tracker
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# Install dependencies
+npm install
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-# Project10
+# Run the project
+npm run dev
+##How I Built It
+- Followed React documentation to set up the project with Vite, React, and TypeScript.
+
+- Created components:
+
+- SearchBar.tsx for the search input
+
+- MapDisplay.tsx for displaying maps
+
+*Tried to use Leaflet and React-Leaflet:
+
+Installed Leaflet and React-Leaflet according to the official docs
+
+Ran into dependency conflicts and TypeScript errors
+
+Despite several attempts, the map did not render
+
+Switched to SerpAPI for static map images:
+
+Fetch map thumbnails using latitude and longitude
+
+Displayed the map as an <img> element
+
+Implemented loading and error handling to improve UX
+
+## Challenges
+Installing Leaflet and React-Leaflet was difficult due to version conflicts with React 18.
+
+TypeScript errors like _getIconUrl and Cannot find module 'react-leaflet' blocked map rendering.
+
+Using SerpAPI was the solution to bypass these issues and display a static map.
+
+Usage
+Navigate to the IP Tracker page
+
+Enter an IP address in the search bar
+
+Click Search
+
+View the IP information and map thumbnail
+
+### References
+React Documentation
+
+React Router Documentation
+
+TypeScript Handbook
+
+SerpAPI Google Maps

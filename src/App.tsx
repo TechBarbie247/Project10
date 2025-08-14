@@ -9,7 +9,6 @@ export default function App() {
   const [error, setError] = useState("");
   const [mapUrl, setMapUrl] = useState(""); 
 
-  // ✅ Fetch map image from SerpAPI
   const fetchMapFromSerpApi = async (lat: number, lng: number) => {
     try {
       const res = await fetch(
