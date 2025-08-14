@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import type { IpData } from "./types";
 import { fetchIpData } from "./utils/fetchIp";
+import Header from "./components/Header";
 import SearchBar from "./components/SearchBar";
 import IpDetails from "./components/IpDetails";
 import MapDisplay from "./components/MapDisplay";
@@ -26,15 +27,16 @@ export default function App() {
 
   return (
     <Router>
-      <nav style={{ marginBottom: "1rem" }}>
+      <Header />
+      <nav style={{ padding: "0.5rem", textAlign: "center" }}>
         <Link to="/">Home</Link> | <Link to="/ip">IP Tracker</Link>
       </nav>
       <Routes>
-        <Route path="/" element={<h1>Welcome to IP Tracker</h1>} />
+        <Route path="/" element={<h2 style={{ textAlign: "center" }}>Welcome to IP Tracker</h2>} />
         <Route
           path="/ip"
           element={
-            <div>
+            <div style={{ maxWidth: "800px", margin: "0 auto", padding: "1rem" }}>
               <h2>IP Tracker</h2>
               <SearchBar onSearch={handleSearch} />
               {loading && <p>Loading...</p>}

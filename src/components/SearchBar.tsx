@@ -23,10 +23,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
         onChange={(e) => setInput(e.target.value)}
         style={{ flex: 1, padding: "0.5rem", borderRadius: "4px", border: "1px solid #ccc" }}
       />
-      <button
-        type="submit"
-        style={{ padding: "0.5rem 1rem", borderRadius: "4px", backgroundColor: "#007bff", color: "#fff", border: "none" }}
-      >
+      <button type="submit" style={{ padding: "0.5rem 1rem", borderRadius: "4px", backgroundColor: "#007bff", color: "#fff", border: "none" }}>
         Search
       </button>
     </form>

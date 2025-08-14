@@ -19,16 +19,18 @@ export default function MapDisplay({ ipInfo }: MapDisplayProps) {
   const { lat, lng } = ipInfo.location;
 
   return (
-    <MapContainer center={[lat, lng]} zoom={13} style={{ height: "400px", width: "100%" }}>
-      <TileLayer
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution="&copy; OpenStreetMap contributors"
-      />
-      <Marker position={[lat, lng]} icon={defaultIcon}>
-        <Popup>
-          {ipInfo.ip} - {ipInfo.location.city}, {ipInfo.location.region}
-        </Popup>
-      </Marker>
-    </MapContainer>
+     <div style={{ height: "400px", width: "100%" }}>
+      <MapContainer center={[lat, lng]} zoom={13} style={{ height: "100%", width: "100%" }}>
+        <TileLayer
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution="&copy; OpenStreetMap contributors"
+        />
+        <Marker position={[lat, lng]} icon={defaultIcon}>
+          <Popup>
+            {ipInfo.ip} - {ipInfo.location.city}, {ipInfo.location.region}
+          </Popup>
+        </Marker>
+      </MapContainer>
+    </div>
   );
 }
