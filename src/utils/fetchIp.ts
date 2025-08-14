@@ -1,4 +1,4 @@
-import { IpData } from "../types/index";
+import type { IpData } from "../types/index";
 
  const API_KEY = "at_AUUO9GNB2fNTLiQpRk6kbEzkN5u3s";
 

@@ -1,20 +1,22 @@
 import { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-import { IpData } from "./types";
+import type { IpData } from "./types";
 import { fetchIpData } from "./utils/fetchIp";
+import SearchBar from "./components/SearchBar";
+import IpDetails from "./components/IpDetails";
 import MapDisplay from "./components/MapDisplay";
 
 export default function App() {
-  const [ipData, setIpData] = useState<IpData | null>(null);
+  const [ipInfo, setIpInfo] = useState<IpData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const handleFetch = async () => {
+  const handleSearch = async (ip: string) => {
     setLoading(true);
     setError("");
     try {
-      const data = await fetchIpData();
-      setIpData(data);
+      const data = await fetchIpData(ip);
+      setIpInfo(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unknown error");
     } finally {
@@ -24,7 +26,7 @@ export default function App() {
 
   return (
     <Router>
-      <nav>
+      <nav style={{ marginBottom: "1rem" }}>
         <Link to="/">Home</Link> | <Link to="/ip">IP Tracker</Link>
       </nav>
       <Routes>
@@ -34,10 +36,15 @@ export default function App() {
           element={
             <div>
               <h2>IP Tracker</h2>
-              <button onClick={handleFetch}>Fetch IP Info</button>
+              <SearchBar onSearch={handleSearch} />
               {loading && <p>Loading...</p>}
               {error && <p style={{ color: "red" }}>{error}</p>}
-              {ipData && <MapDisplay ipData={ipData} />}
+              {ipInfo && (
+                <>
+                  <IpDetails ipInfo={ipInfo} />
+                  <MapDisplay ipInfo={ipInfo} />
+                </>
+              )}
             </div>
           }
         />
