@@ -23,6 +23,8 @@ The project uses:
 - View location on a map
 
 ---
+# Live Demo
+https://silly-faloodeh-03c035.netlify.app/
 
 ## Installation
 
