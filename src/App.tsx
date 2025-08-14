@@ -1,51 +1,51 @@
 import { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import type { IpData } from "./types";
-import { fetchIpData } from "./utils/fetchIp";
-import Header from "./components/Header";
 import SearchBar from "./components/SearchBar";
-import IpDetails from "./components/IpDetails";
-import MapDisplay from "./components/MapDisplay";
 
 export default function App() {
-  const [ipInfo, setIpInfo] = useState<IpData | null>(null);
+  const [ipData, setIpData] = useState<IpData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSearch = async (ip: string) => {
-    setLoading(true);
-    setError("");
-    try {
-      const data = await fetchIpData(ip);
-      setIpInfo(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unknown error");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <Router>
-      <Header />
-      <nav style={{ padding: "0.5rem", textAlign: "center" }}>
-        <Link to="/">Home</Link> | <Link to="/ip">IP Tracker</Link>
+      <nav style={{ marginBottom: "20px" }}>
+        <Link to="/" style={{ marginRight: "10px" }}>Home</Link>
+        <Link to="/ip">IP Tracker</Link>
       </nav>
+
       <Routes>
-        <Route path="/" element={<h2 style={{ textAlign: "center" }}>Welcome to IP Tracker</h2>} />
+        <Route path="/" element={<h1>Welcome to IP Tracker</h1>} />
         <Route
           path="/ip"
           element={
-            <div style={{ maxWidth: "800px", margin: "0 auto", padding: "1rem" }}>
+            <div>
               <h2>IP Tracker</h2>
-              <SearchBar onSearch={handleSearch} />
+              <SearchBar
+                setIpData={setIpData}
+                setError={setError}
+                setLoading={setLoading}
+              />
+
               {loading && <p>Loading...</p>}
               {error && <p style={{ color: "red" }}>{error}</p>}
-              {ipInfo && (
-                <>
-                  <IpDetails ipInfo={ipInfo} />
-                  <MapDisplay ipInfo={ipInfo} />
-                </>
+
+              {ipData && (
+                <div style={{ marginTop: "20px" }}>
+                  <p><strong>IP:</strong> {ipData.ip}</p>
+                  <p>
+                    <strong>Location:</strong> {ipData.location.city}, {ipData.location.region}, {ipData.location.country}
+                  </p>
+                  <p><strong>ISP:</strong> {ipData.isp}</p>
+                  <p><strong>Timezone:</strong> {ipData.location.timezone}</p>
+
+                  {/* Static map image */}
+                  <img
+            src={`https://maps.googleapis.com/maps/api/staticmap?center=${ipData.location.lat},${ipData.location.lng}&zoom=12&size=600x300&markers=color:red%7C${ipData.location.lat},${ipData.location.lng}&key=YOUR_REAL_KEY`}
+            alt="Map"
+          />
+        </div>
               )}
             </div>
           }

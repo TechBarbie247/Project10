@@ -1,31 +1,50 @@
-import { useState, type FormEvent } from "react";
+import { useState, useEffect } from "react";
+import { fetchIpData } from "../utils/fetchIp";
+import type { IpData } from "../types";
 
-interface SearchBarProps {
-  onSearch: (ip: string) => void;
+interface Props {
+  setIpData: (data: IpData) => void;
+  setError: (msg: string) => void;
+  setLoading: (val: boolean) => void;
 }
 
-export default function SearchBar({ onSearch }: SearchBarProps) {
+export default function SearchBar({ setIpData, setError, setLoading }: Props) {
   const [input, setInput] = useState("");
 
-  const handleSubmit = (e: FormEvent) => {
+  // Auto-fetch user's IP on page load
+  useEffect(() => {
+    handleFetch();
+  }, []);
+
+  const handleFetch = async (ip?: string) => {
+    setLoading(true);
+    setError("");
+    try {
+      const data = await fetchIpData(ip);
+      setIpData(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unknown error");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
-    onSearch(input.trim());
+    if (!input) return;
+    handleFetch(input);
     setInput("");
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: "flex", gap: "0.5rem", margin: "1rem 0" }}>
+    <form onSubmit={handleSubmit}>
       <input
         type="text"
-        placeholder="Enter IP address"
         value={input}
         onChange={(e) => setInput(e.target.value)}
-        style={{ flex: 1, padding: "0.5rem", borderRadius: "4px", border: "1px solid #ccc" }}
+        placeholder="Enter IP address"
       />
-      <button type="submit" style={{ padding: "0.5rem 1rem", borderRadius: "4px", backgroundColor: "#007bff", color: "#fff", border: "none" }}>
-        Search
-      </button>
+      <button type="submit">Search</button>
     </form>
   );
 }
